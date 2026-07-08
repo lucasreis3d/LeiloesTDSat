@@ -24,9 +24,30 @@ public class ProdutosDAO {
     
     public void cadastrarProduto (ProdutosDTO produto){
         
-        
-        //conn = new conectaDAO().connectDB();
-        
+        conn = new conectaDAO().connectDB();
+
+try {
+
+    String sql = "INSERT INTO produtos(nome, valor, status) VALUES (?,?,?)";
+
+    prep = conn.prepareStatement(sql);
+
+    prep.setString(1, produto.getNome());
+    prep.setInt(2, produto.getValor());
+    prep.setString(3, produto.getStatus());
+
+    int linhas = prep.executeUpdate();
+
+System.out.println("Linhas inseridas: " + linhas);
+    
+
+    JOptionPane.showMessageDialog(null, "Produto cadastrado com sucesso!");
+
+} catch (Exception erro) {
+
+    JOptionPane.showMessageDialog(null, "Erro ao cadastrar produto: " + erro.getMessage());
+
+}
         
     }
     
