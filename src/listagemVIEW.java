@@ -1,4 +1,4 @@
-
+import javax.swing.JOptionPane;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
 
@@ -136,17 +136,31 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+       int linha = listaProdutos.getSelectedRow();
+
+if(linha>=0){
+
+    int id = Integer.parseInt(
+            listaProdutos.getValueAt(linha,0).toString());
+
+    ProdutosDAO dao = new ProdutosDAO();
+
+    dao.venderProduto(id);
+
+    listarProdutos();
+
+}else{
+
+    JOptionPane.showMessageDialog(null,
+            "Selecione um produto.");
+
+}
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+       new VendasVIEW().setVisible(true);
+
+dispose();
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
