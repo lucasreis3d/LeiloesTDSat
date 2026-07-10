@@ -52,10 +52,12 @@ System.out.println("Linhas inseridas: " + linhas);
     }
     
     public ArrayList<ProdutosDTO> listarProdutos(){
-
+    
+         listagem.clear();
+         
     conn = new conectaDAO().connectDB();
 
-    String sql = "SELECT * FROM produtos";
+    String sql = "SELECT * FROM produtos WHERE status='A Venda'";
 
     try {
 
@@ -86,8 +88,73 @@ System.out.println("Linhas inseridas: " + linhas);
     return listagem;
 
 }
-    
-    
+ public void venderProduto(int id) {
+
+    String sql = "UPDATE produtos SET status = ? WHERE id = ?";
+
+    try {
+
+        Connection conn = new conectaDAO().connectDB();
+
+        PreparedStatement pstm = conn.prepareStatement(sql);
+
+        pstm.setString(1, "Vendido");
+        pstm.setInt(2, id);
+
+        pstm.executeUpdate();
+
+        JOptionPane.showMessageDialog(null, "Produto vendido com sucesso!");
+
+        pstm.close();
+        conn.close();
+
+    } catch (Exception e) {
+
+        JOptionPane.showMessageDialog(null, "Erro ao vender produto: " + e.getMessage());
+
+    }
+
+}   
+  public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+
+    ArrayList<ProdutosDTO> lista = new ArrayList<>();
+
+    String sql = "SELECT * FROM produtos WHERE status='Vendido'";
+
+    try {
+
+        Connection conn = new conectaDAO().connectDB();
+
+        PreparedStatement pstm = conn.prepareStatement(sql);
+
+        ResultSet rs = pstm.executeQuery();
+
+        while (rs.next()) {
+
+            ProdutosDTO obj = new ProdutosDTO();
+
+            obj.setId(rs.getInt("id"));
+            obj.setNome(rs.getString("nome"));
+            obj.setValor(rs.getInt("valor"));
+            obj.setStatus(rs.getString("status"));
+
+            lista.add(obj);
+
+        }
+
+        rs.close();
+        pstm.close();
+        conn.close();
+
+    } catch (Exception e) {
+
+        JOptionPane.showMessageDialog(null, "Erro ao listar produtos vendidos.");
+
+    }
+
+    return lista;
+
+}  
     
         
 }
